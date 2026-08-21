@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ramzan Hub</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-20px) rotate(2deg); }
+    }
+    @keyframes glow {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(255, 191, 0, 0.6)); }
+      50% { filter: drop-shadow(0 0 25px rgba(255, 191, 0, 0.9)); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes swing {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(255, 191, 0, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(255, 191, 0, 0.6); }
+    }
+    @keyframes moon-glow {
+      0%, 100% { filter: drop-shadow(0 0 20px rgba(255, 223, 128, 0.5)); }
+      50% { filter: drop-shadow(0 0 40px rgba(255, 223, 128, 0.8)); }
+    }
+    .lantern { animation: float 4s ease-in-out infinite, glow 2s ease-in-out infinite; }
+    .lantern-1 { animation-delay: 0s; }
+    .lantern-2 { animation-delay: 0.5s; }
+    .lantern-3 { animation-delay: 1s; }
+    .lantern-4 { animation-delay: 1.5s; }
+    .lantern-5 { animation-delay: 2s; }
+    .star { animation: twinkle 2s ease-in-out infinite; }
+    .slide-up { animation: slideUp 0.8s ease-out forwards; }
+    .swing { animation: swing 3s ease-in-out infinite; transform-origin: top center; }
+    .pulse-card { transition: all 0.3s ease; }
+    .pulse-card:hover { animation: pulse-glow 1.5s ease-in-out infinite; transform: translateY(-5px); }
+    .moon { animation: moon-glow 4s ease-in-out infinite; }
+    .font-amiri { font-family: 'Amiri', serif; }
+    .font-outfit { font-family: 'Outfit', sans-serif; }
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: #FFBF00; transition: width 0.3s ease; }
+    .nav-link:hover::after { width: 100%; }
+    .quiz-option { transition: all 0.2s ease; }
+    .quiz-option:hover { transform: scale(1.02); }
+    .quiz-option.correct { background: linear-gradient(135deg, #10B981, #059669) !important; }
+    .quiz-option.incorrect { background: linear-gradient(135deg, #EF4444, #DC2626) !important; }
+    .game-card { transition: transform 0.6s ease; transform-style: preserve-3d; }
+    .game-card.flipped { transform: rotateY(180deg); }
+    .game-card-front, .game-card-back { backface-visibility: hidden; position: absolute; inset: 0; }
+    .game-card-back { transform: rotateY(180deg); }
+    .tip-card { transition: all 0.3s ease; }
+    .tip-card:hover { transform: translateX(10px); }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-outfit">
+  <div id="app" class="min-h-full bg-gradient-to-b from-[#0a1628] via-[#1a2744] to-[#0f1d32] text-white overflow-auto"><!-- Floating Stars Background -->
+   <div class="fixed inset-0 pointer-events-none overflow-hidden">
+    <div class="star absolute w-1 h-1 bg-white rounded-full top-[10%] left-[15%]" style="animation-delay: 0.2s;"></div>
+    <div class="star absolute w-1.5 h-1.5 bg-yellow-200 rounded-full top-[20%] left-[80%]" style="animation-delay: 0.8s;"></div>
+    <div class="star absolute w-1 h-1 bg-white rounded-full top-[35%] left-[25%]" style="animation-delay: 1.2s;"></div>
+    <div class="star absolute w-2 h-2 bg-yellow-100 rounded-full top-[15%] left-[60%]" style="animation-delay: 0.5s;"></div>
+    <div class="star absolute w-1 h-1 bg-white rounded-full top-[45%] left-[90%]" style="animation-delay: 1.5s;"></div>
+    <div class="star absolute w-1.5 h-1.5 bg-yellow-200 rounded-full top-[5%] left-[40%]" style="animation-delay: 0.3s;"></div>
+    <div class="star absolute w-1 h-1 bg-white rounded-full top-[25%] left-[5%]" style="animation-delay: 1s;"></div>
+    <div class="star absolute w-1 h-1 bg-yellow-100 rounded-full top-[50%] left-[70%]" style="animation-delay: 1.8s;"></div>
+   </div><!-- Navigation -->
+   <nav class="sticky top-0 z-50 bg-[#0a1628]/90 backdrop-blur-md border-b border-yellow-500/20">
+    <div class="max-w-7xl mx-auto px-4 py-4">
+     <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3"><span class="text-3xl">🌙</span> <span class="font-amiri text-xl font-bold text-yellow-400">Ramadan</span>
+      </div>
+      <div class="hidden md:flex items-center gap-8"><a href="#home" class="nav-link text-yellow-100 hover:text-yellow-400 transition-colors">Home</a> <a href="#games" class="nav-link text-yellow-100 hover:text-yellow-400 transition-colors">Games</a> <a href="#quiz" class="nav-link text-yellow-100 hover:text-yellow-400 transition-colors">Quiz</a> <a href="#tips" class="nav-link text-yellow-100 hover:text-yellow-400 transition-colors">Tips</a>
+      </div><button id="mobile-menu-btn" class="md:hidden text-yellow-400 text-2xl">☰</button>
+     </div><!-- Mobile Menu -->
+     <div id="mobile-menu" class="hidden md:hidden pt-4 pb-2 space-y-3"><a href="#home" class="block text-yellow-100 hover:text-yellow-400 py-2">Home</a> <a href="#games" class="block text-yellow-100 hover:text-yellow-400 py-2">Games</a> <a href="#quiz" class="block text-yellow-100 hover:text-yellow-400 py-2">Quiz</a> <a href="#tips" class="block text-yellow-100 hover:text-yellow-400 py-2">Tips</a>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section id="home" class="relative min-h-[90%] flex items-center justify-center px-4 py-16"><!-- Animated Lanterns -->
+    <div class="absolute top-10 left-[5%] lantern lantern-1">
+     <svg width="60" height="100" viewbox="0 0 60 100"><line x1="30" y1="0" x2="30" y2="15" stroke="#8B7355" stroke-width="2" /> <ellipse cx="30" cy="18" rx="8" ry="4" fill="#CD853F" /> <path d="M15 20 Q10 50 15 75 Q30 85 45 75 Q50 50 45 20 Z" fill="url(#lanternGrad1)" stroke="#CD853F" stroke-width="2" /> <ellipse cx="30" cy="77" rx="10" ry="4" fill="#CD853F" /> <circle cx="30" cy="50" r="8" fill="#FFBF00" opacity="0.8" /> <defs>
+       <radialgradient id="lanternGrad1" cx="50%" cy="50%">
+        <stop offset="0%" stop-color="#FFD700" />
+        <stop offset="100%" stop-color="#FF8C00" />
+       </radialgradient>
+      </defs>
+     </svg>
+    </div>
+    <div class="absolute top-20 right-[8%] lantern lantern-2">
+     <svg width="50" height="85" viewbox="0 0 60 100"><line x1="30" y1="0" x2="30" y2="15" stroke="#8B7355" stroke-width="2" /> <ellipse cx="30" cy="18" rx="8" ry="4" fill="#CD853F" /> <path d="M15 20 Q10 50 15 75 Q30 85 45 75 Q50 50 45 20 Z" fill="url(#lanternGrad2)" stroke="#CD853F" stroke-width="2" /> <ellipse cx="30" cy="77" rx="10" ry="4" fill="#CD853F" /> <circle cx="30" cy="50" r="8" fill="#FFBF00" opacity="0.8" /> <defs>
+       <radialgradient id="lanternGrad2" cx="50%" cy="50%">
+        <stop offset="0%" stop-color="#E6B800" />
+        <stop offset="100%" stop-color="#CC7000" />
+       </radialgradient>
+      </defs>
+     </svg>
+    </div>
+    <div class="absolute top-32 left-[20%] lantern lantern-3 hidden sm:block">
+     <svg width="45" height="75" viewbox="0 0 60 100"><line x1="30" y1="0" x2="30" y2="15" stroke="#8B7355" stroke-width="2" /> <ellipse cx="30" cy="18" rx="8" ry="4" fill="#8B4513" /> <path d="M18 20 Q12 50 18 75 Q30 82 42 75 Q48 50 42 20 Z" fill="url(#lanternGrad3)" stroke="#8B4513" stroke-width="2" /> <ellipse cx="30" cy="76" rx="8" ry="3" fill="#8B4513" /> <circle cx="30" cy="48" r="6" fill="#FFD700" opacity="0.9" /> <defs>
+       <radialgradient id="lanternGrad3" cx="50%" cy="50%">
+        <stop offset="0%" stop-color="#FFE4B5" />
+        <stop offset="100%" stop-color="#DEB887" />
+       </radialgradient>
+      </defs>
+     </svg>
+    </div>
+    <div class="absolute top-16 right-[25%] lantern lantern-4 hidden sm:block">
+     <svg width="55" height="90" viewbox="0 0 60 100"><line x1="30" y1="0" x2="30" y2="15" stroke="#8B7355" stroke-width="2" /> <ellipse cx="30" cy="18" rx="8" ry="4" fill="#B8860B" /> <path d="M15 20 Q10 50 15 75 Q30 85 45 75 Q50 50 45 20 Z" fill="url(#lanternGrad4)" stroke="#B8860B" stroke-width="2" /> <ellipse cx="30" cy="77" rx="10" ry="4" fill="#B8860B" /> <circle cx="30" cy="50" r="8" fill="#FFA500" opacity="0.85" /> <defs>
+       <radialgradient id="lanternGrad4" cx="50%" cy="50%">
+        <stop offset="0%" stop-color="#FFEFD5" />
+        <stop offset="100%" stop-color="#F4A460" />
+       </radialgradient>
+      </defs>
+     </svg>
+    </div>
+    <div class="absolute top-40 left-[35%] lantern lantern-5 hidden lg:block">
+     <svg width="40" height="70" viewbox="0 0 60 100"><line x1="30" y1="0" x2="30" y2="15" stroke="#8B7355" stroke-width="2" /> <ellipse cx="30" cy="18" rx="7" ry="3" fill="#DAA520" /> <path d="M18 20 Q13 50 18 75 Q30 82 42 75 Q47 50 42 20 Z" fill="url(#lanternGrad5)" stroke="#DAA520" stroke-width="2" /> <ellipse cx="30" cy="76" rx="8" ry="3" fill="#DAA520" /> <circle cx="30" cy="48" r="6" fill="#FFBF00" opacity="0.9" /> <defs>
+       <radialgradient id="lanternGrad5" cx="50%" cy="50%">
+        <stop offset="0%" stop-color="#FFE4C4" />
+        <stop offset="100%" stop-color="#CD853F" />
+       </radialgradient>
+      </defs>
+     </svg>
+    </div><!-- Moon -->
+    <div class="absolute top-8 right-[40%] moon">
+     <svg width="80" height="80" viewbox="0 0 100 100"><defs>
+       <radialgradient id="moonGlow" cx="30%" cy="30%">
+        <stop offset="0%" stop-color="#FFFACD" />
+        <stop offset="50%" stop-color="#FFE4B5" />
+        <stop offset="100%" stop-color="#F5DEB3" />
+       </radialgradient>
+      </defs> <circle cx="50" cy="50" r="35" fill="url(#moonGlow)" /> <circle cx="40" cy="40" r="5" fill="#EEE8AA" opacity="0.5" /> <circle cx="60" cy="55" r="3" fill="#EEE8AA" opacity="0.4" /> <circle cx="45" cy="60" r="4" fill="#EEE8AA" opacity="0.3" />
+     </svg>
+    </div><!-- Hero Content -->
+    <div class="relative z-10 text-center max-w-4xl mx-auto slide-up">
+     <h1 id="main-title" class="font-amiri text-5xl md:text-7xl lg:text-8xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-yellow-400 to-orange-400 mb-6 leading-tight">Ramadan Mubarak</h1>
+     <p id="welcome-text" class="text-xl md:text-2xl text-yellow-100/90 mb-8 font-light">Welcome to the blessed month of mercy, forgiveness, and spiritual renewal</p>
+     <div class="flex flex-wrap justify-center gap-4"><a href="#games" class="px-8 py-3 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full font-semibold text-[#0a1628] hover:from-yellow-400 hover:to-orange-400 transition-all transform hover:scale-105 shadow-lg shadow-yellow-500/30"> Play Games 🎮 </a> <a href="#quiz" class="px-8 py-3 border-2 border-yellow-500 rounded-full font-semibold text-yellow-400 hover:bg-yellow-500/10 transition-all"> Take Quiz 📚 </a>
+     </div>
+    </div><!-- Decorative Bottom -->
+    <div class="absolute bottom-0 left-0 right-0">
+     <svg viewbox="0 0 1440 120" class="w-full h-20 fill-[#1a2744]"><path d="M0,60 C360,120 720,0 1080,60 C1260,90 1350,30 1440,60 L1440,120 L0,120 Z" />
+     </svg>
+    </div>
+   </section><!-- Games Section -->
+   <section id="games" class="py-16 px-4 bg-[#1a2744]">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 class="font-amiri text-4xl md:text-5xl font-bold text-yellow-400 mb-4">Fun Games 🎮</h2>
+      <p class="text-yellow-100/70 text-lg">Enjoy these Ramadan-themed games!</p>
+     </div><!-- Game Tabs -->
+     <div class="flex flex-wrap justify-center gap-4 mb-8"><button onclick="showGame('memory')" class="game-tab px-6 py-2 rounded-full bg-yellow-500 text-[#0a1628] font-semibold" data-game="memory"> 🧠 Memory Match </button> <button onclick="showGame('catch')" class="game-tab px-6 py-2 rounded-full bg-[#0a1628] text-yellow-400 border border-yellow-500/50 font-semibold hover:bg-yellow-500/10" data-game="catch"> 🌟 Catch the Stars </button> <button onclick="showGame('word')" class="game-tab px-6 py-2 rounded-full bg-[#0a1628] text-yellow-400 border border-yellow-500/50 font-semibold hover:bg-yellow-500/10" data-game="word"> 📝 Word Scramble </button>
+     </div><!-- Memory Match Game -->
+     <div id="game-memory" class="game-container bg-[#0a1628]/50 rounded-3xl p-6 md:p-8 border border-yellow-500/20">
+      <div class="text-center mb-6">
+       <h3 class="text-2xl font-semibold text-yellow-300 mb-2">Memory Match</h3>
+       <p class="text-yellow-100/60 mb-4">Match the Ramadan symbols!</p>
+       <div class="flex justify-center gap-6 text-lg"><span class="text-yellow-400">Moves: <span id="memory-moves">0</span></span> <span class="text-green-400">Pairs: <span id="memory-pairs">0</span>/8</span>
+       </div>
+      </div>
+      <div id="memory-grid" class="grid grid-cols-4 gap-3 max-w-md mx-auto mb-6"></div>
+      <div class="text-center"><button onclick="initMemoryGame()" class="px-6 py-2 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full font-semibold text-[#0a1628] hover:from-yellow-400 hover:to-orange-400 transition-all"> New Game 🔄 </button>
+      </div>
+     </div><!-- Catch the Stars Game -->
+     <div id="game-catch" class="game-container hidden bg-[#0a1628]/50 rounded-3xl p-6 md:p-8 border border-yellow-500/20">
+      <div class="text-center mb-6">
+       <h3 class="text-2xl font-semibold text-yellow-300 mb-2">Catch the Stars</h3>
+       <p class="text-yellow-100/60 mb-4">Click the falling stars before they disappear!</p>
+       <div class="flex justify-center gap-6 text-lg"><span class="text-yellow-400">Score: <span id="catch-score">0</span></span> <span class="text-blue-400">Time: <span id="catch-time">30</span>s</span>
+       </div>
+      </div>
+      <div id="catch-area" class="relative h-80 bg-gradient-to-b from-[#0a1628] to-[#1a2744] rounded-2xl border border-yellow-500/30 overflow-hidden mb-6"></div>
+      <div class="text-center"><button onclick="startCatchGame()" class="px-6 py-2 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full font-semibold text-[#0a1628] hover:from-yellow-400 hover:to-orange-400 transition-all"> Start Game ▶️ </button>
+      </div>
+     </div><!-- Word Scramble Game -->
+     <div id="game-word" class="game-container hidden bg-[#0a1628]/50 rounded-3xl p-6 md:p-8 border border-yellow-500/20">
+      <div class="text-center mb-6">
+       <h3 class="text-2xl font-semibold text-yellow-300 mb-2">Word Scramble</h3>
+       <p class="text-yellow-100/60 mb-4">Unscramble the Ramadan-related words!</p>
+       <div class="flex justify-center gap-6 text-lg"><span class="text-yellow-400">Score: <span id="word-score">0</span></span> <span class="text-green-400">Streak: <span id="word-streak">0</span>🔥</span>
+       </div>
+      </div>
+      <div class="max-w-md mx-auto">
+       <div id="scrambled-word" class="text-4xl md:text-5xl font-bold text-yellow-400 tracking-widest mb-6 font-amiri"></div><input type="text" id="word-input" placeholder="Type your answer..." class="w-full px-6 py-3 bg-[#0a1628] border-2 border-yellow-500/50 rounded-full text-yellow-100 text-center text-xl focus:outline-none focus:border-yellow-400" onkeypress="if(event.key==='Enter')checkWord()">
+       <div id="word-feedback" class="mt-4 text-lg font-semibold h-8"></div>
+      </div>
+      <div class="text-center mt-6"><button onclick="newWord()" class="px-6 py-2 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full font-semibold text-[#0a1628] hover:from-yellow-400 hover:to-orange-400 transition-all"> New Word 🔄 </button>
+      </div>
+     </div>
+    </div>
+   </section><!-- Quiz Section -->
+   <section id="quiz" class="py-16 px-4 bg-gradient-to-b from-[#1a2744] to-[#0f1d32]">
+    <div class="max-w-4xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 class="font-amiri text-4xl md:text-5xl font-bold text-yellow-400 mb-4">Ramadan Quiz 📚</h2>
+      <p class="text-yellow-100/70 text-lg">Test your knowledge about Ramadan!</p>
+     </div>
+     <div class="bg-[#0a1628]/60 rounded-3xl p-6 md:p-8 border border-yellow-500/20"><!-- Quiz Progress -->
+      <div class="flex justify-between items-center mb-6"><span class="text-yellow-400 font-semibold">Question <span id="quiz-current">1</span>/10</span> <span class="text-green-400 font-semibold">Score: <span id="quiz-score">0</span></span>
+      </div><!-- Progress Bar -->
+      <div class="h-2 bg-[#0a1628] rounded-full mb-8 overflow-hidden">
+       <div id="quiz-progress" class="h-full bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full transition-all duration-500" style="width: 10%"></div>
+      </div><!-- Question -->
+      <div id="quiz-question" class="text-xl md:text-2xl text-yellow-100 mb-8 font-medium min-h-[80px]"></div><!-- Options -->
+      <div id="quiz-options" class="grid gap-4 mb-8"></div><!-- Result -->
+      <div id="quiz-result" class="hidden text-center py-8">
+       <div class="text-6xl mb-4">
+        🎉
+       </div>
+       <h3 class="text-3xl font-bold text-yellow-400 mb-2">Quiz Complete!</h3>
+       <p class="text-xl text-yellow-100 mb-6">Your Score: <span id="final-score" class="text-green-400 font-bold"></span>/10</p><button onclick="restartQuiz()" class="px-8 py-3 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full font-semibold text-[#0a1628] hover:from-yellow-400 hover:to-orange-400 transition-all"> Try Again 🔄 </button>
+      </div>
+     </div>
+    </div>
+   </section><!-- Tips Section -->
+   <section id="tips" class="py-16 px-4 bg-[#0f1d32]">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 class="font-amiri text-4xl md:text-5xl font-bold text-yellow-400 mb-4">Tips &amp; Tricks 💡</h2>
+      <p class="text-yellow-100/70 text-lg">Make the most of this blessed month</p>
+     </div>
+     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Tip Cards -->
+      <div class="tip-card bg-gradient-to-br from-[#1a2744] to-[#0a1628] rounded-2xl p-6 border border-yellow-500/20 hover:border-yellow-500/40">
+       <div class="text-4xl mb-4">
+        🌅
+       </div>
+       <h3 class="text-xl font-bold text-yellow-400 mb-3">Suhoor Tips</h3>
+       <ul class="space-y-2 text-yellow-100/80 text-sm">
+        <li>• Eat slow-digesting foods like oats, whole grains</li>
+        <li>• Include protein-rich foods for sustained energy</li>
+        <li>• Drink plenty of water to stay hydrated</li>
+        <li>• Avoid salty and fried foods</li>
+        <li>• Wake up 30 mins early for a calm meal</li>
+       </ul>
+      </div>
+      <div class="tip-card bg-gradient-to-br from-[#1a2744] to-[#0a1628] rounded-2xl p-6 border border-yellow-500/20 hover:border-yellow-500/40">
+       <div class="text-4xl mb-4">
+        🌙
+       </div>
+       <h3 class="text-xl font-bold text-yellow-400 mb-3">Iftar Tips</h3>
+       <ul class="space-y-2 text-yellow-100/80 text-sm">
+        <li>• Break fast with dates and water (Sunnah)</li>
+        <li>• Start with light soup before main meal</li>
+        <li>• Eat slowly to avoid overeating</li>
+        <li>• Include fruits and vegetables</li>
+        <li>• Avoid excessive sweets and fried foods</li>
+       </ul>
+      </div>
+      <div class="tip-card bg-gradient-to-br from-[#1a2744] to-[#0a1628] rounded-2xl p-6 border border-yellow-500/20 hover:border-yellow-500/40">
+       <div class="text-4xl mb-4">
+        📖
+       </div>
+       <h3 class="text-xl font-bold text-yellow-400 mb-3">Spiritual Tips</h3>
+       <ul class="space-y-2 text-yellow-100/80 text-sm">
+        <li>• Set a daily Quran reading goal</li>
+        <li>• Make extra prayers (Tahajjud)</li>
+        <li>• Practice gratitude daily</li>
+        <li>• Give charity regularly</li>
+        <li>• Seek forgiveness and forgive others</li>
+       </ul>
+      </div>
+      <div class="tip-card bg-gradient-to-br from-[#1a2744] to-[#0a1628] rounded-2xl p-6 border border-yellow-500/20 hover:border-yellow-500/40">
+       <div class="text-4xl mb-4">
+        💪
+       </div>
+       <h3 class="text-xl font-bold text-yellow-400 mb-3">Energy Tips</h3>
+       <ul class="space-y-2 text-yellow-100/80 text-sm">
+        <li>• Take short power naps when possible</li>
+        <li>• Avoid intense exercise during fasting</li>
+        <li>• Stay in cool environments</li>
+        <li>• Light stretching helps blood flow</li>
+        <li>• Schedule important tasks for after Iftar</li>
+       </ul>
+      </div>
+      <div class="tip-card bg-gradient-to-br from-[#1a2744] to-[#0a1628] rounded-2xl p-6 border border-yellow-500/20 hover:border-yellow-500/40">
+       <div class="text-4xl mb-4">
+        💧
+       </div>
+       <h3 class="text-xl font-bold text-yellow-400 mb-3">Hydration Tips</h3>
+       <ul class="space-y-2 text-yellow-100/80 text-sm">
+        <li>• Drink 8-10 glasses between Iftar &amp; Suhoor</li>
+        <li>• Avoid caffeinated drinks</li>
+        <li>• Eat water-rich foods (cucumber, watermelon)</li>
+        <li>• Avoid direct sunlight when possible</li>
+        <li>• Use moisturizer to prevent dry skin</li>
+       </ul>
+      </div>
+      <div class="tip-card bg-gradient-to-br from-[#1a2744] to-[#0a1628] rounded-2xl p-6 border border-yellow-500/20 hover:border-yellow-500/40">
+       <div class="text-4xl mb-4">
+        👨‍👩‍👧‍👦
+       </div>
+       <h3 class="text-xl font-bold text-yellow-400 mb-3">Family Tips</h3>
+       <ul class="space-y-2 text-yellow-100/80 text-sm">
+        <li>• Have family Iftar together daily</li>
+        <li>• Share stories about Ramadan traditions</li>
+        <li>• Involve children in meal preparation</li>
+        <li>• Do charity work as a family</li>
+        <li>• Create special Ramadan memories</li>
+       </ul>
+      </div>
+     </div><!-- Daily Dua Card -->
+     <div class="mt-12 bg-gradient-to-r from-yellow-500/20 to-orange-500/20 rounded-3xl p-8 border border-yellow-500/30 text-center">
+      <div class="text-5xl mb-4">
+       🤲
+      </div>
+      <h3 class="font-amiri text-2xl md:text-3xl font-bold text-yellow-400 mb-4">Daily Iftar Dua</h3>
+      <p class="text-2xl md:text-3xl text-yellow-100 font-amiri mb-4" dir="rtl">اللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ</p>
+      <p class="text-yellow-100/80 italic">"O Allah! For You I have fasted and upon Your provision I have broken my fast."</p>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="py-8 px-4 bg-[#0a1628] border-t border-yellow-500/20">
+    <div class="max-w-6xl mx-auto text-center">
+     <div class="flex justify-center gap-2 mb-4"><span class="text-2xl swing inline-block" style="animation-delay: 0s;">🏮</span> <span class="text-2xl swing inline-block" style="animation-delay: 0.2s;">🌙</span> <span class="text-2xl swing inline-block" style="animation-delay: 0.4s;">⭐</span> <span class="text-2xl swing inline-block" style="animation-delay: 0.6s;">🏮</span>
+     </div>
+     <p class="text-yellow-100/60 font-amiri text-lg">May this Ramadan bring you peace, prosperity, and blessings</p>
+     <p class="text-yellow-400 font-amiri text-xl mt-2">رمضان كريم</p>
+     <p>@MuhammadMohsinReza</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Default config
+    const defaultConfig = {
+      main_title: 'Ramadan Mubarak',
+      welcome_text: 'Welcome to the blessed month of mercy, forgiveness, and spiritual renewal',
+      background_color: '#0a1628',
+      accent_color: '#FFBF00',
+      text_color: '#FEF3C7',
+      card_color: '#1a2744',
+      button_color: '#F59E0B',
+      font_family: 'Outfit',
+      font_size: 16
+    };
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          const title = document.getElementById('main-title');
+          const welcome = document.getElementById('welcome-text');
+          if (title) title.textContent = config.main_title || defaultConfig.main_title;
+          if (welcome) welcome.textContent = config.welcome_text || defaultConfig.welcome_text;
+          
+          const customFont = config.font_family || defaultConfig.font_family;
+          document.body.style.fontFamily = `${customFont}, Outfit, sans-serif`;
+          
+          const baseSize = config.font_size || defaultConfig.font_size;
+          document.body.style.fontSize = `${baseSize}px`;
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); }
+            },
+            {
+              get: () => config.card_color || defaultConfig.card_color,
+              set: (v) => { config.card_color = v; window.elementSdk.setConfig({ card_color: v }); }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); }
+            },
+            {
+              get: () => config.button_color || defaultConfig.button_color,
+              set: (v) => { config.button_color = v; window.elementSdk.setConfig({ button_color: v }); }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['main_title', config.main_title || defaultConfig.main_title],
+          ['welcome_text', config.welcome_text || defaultConfig.welcome_text]
+        ])
+      });
+    }
+
+    // Mobile menu toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.add('hidden');
+      });
+    });
+
+    // ============ MEMORY MATCH GAME ============
+    const memorySymbols = ['🌙', '⭐', '🏮', '📿', '🕌', '📖', '🤲', '🌴'];
+    let memoryCards = [];
+    let flippedCards = [];
+    let memoryMoves = 0;
+    let memoryPairs = 0;
+    let memoryLocked = false;
+
+    function initMemoryGame() {
+      const grid = document.getElementById('memory-grid');
+      const shuffled = [...memorySymbols, ...memorySymbols].sort(() => Math.random() - 0.5);
+      memoryCards = [];
+      flippedCards = [];
+      memoryMoves = 0;
+      memoryPairs = 0;
+      memoryLocked = false;
+      
+      document.getElementById('memory-moves').textContent = '0';
+      document.getElementById('memory-pairs').textContent = '0';
+      
+      grid.innerHTML = shuffled.map((symbol, i) => `
+        <div class="game-card aspect-square cursor-pointer" data-index="${i}" data-symbol="${symbol}" onclick="flipCard(this)">
+          <div class="game-card-front w-full h-full bg-gradient-to-br from-yellow-500 to-orange-500 rounded-xl flex items-center justify-center text-2xl shadow-lg">
+            🌙
+          </div>
+          <div class="game-card-back w-full h-full bg-gradient-to-br from-[#1a2744] to-[#0a1628] rounded-xl flex items-center justify-center text-3xl border-2 border-yellow-500/50">
+            ${symbol}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function flipCard(card) {
+      if (memoryLocked || card.classList.contains('flipped') || flippedCards.length >= 2) return;
+      
+      card.classList.add('flipped');
+      flippedCards.push(card);
+      
+      if (flippedCards.length === 2) {
+        memoryMoves++;
+        document.getElementById('memory-moves').textContent = memoryMoves;
+        
+        const [card1, card2] = flippedCards;
+        if (card1.dataset.symbol === card2.dataset.symbol) {
+          memoryPairs++;
+          document.getElementById('memory-pairs').textContent = memoryPairs;
+          flippedCards = [];
+          
+          if (memoryPairs === 8) {
+            setTimeout(() => {
+              const message = document.createElement('div');
+              message.className = 'fixed inset-0 bg-black/80 flex items-center justify-center z-50';
+              message.innerHTML = `
+                <div class="bg-[#1a2744] p-8 rounded-3xl text-center border border-yellow-500">
+                  <div class="text-6xl mb-4">🎉</div>
+                  <h3 class="text-2xl font-bold text-yellow-400 mb-2">Congratulations!</h3>
+                  <p class="text-yellow-100 mb-4">You completed in ${memoryMoves} moves!</p>
+                  <button onclick="this.closest('.fixed').remove(); initMemoryGame();" class="px-6 py-2 bg-yellow-500 rounded-full text-[#0a1628] font-bold">Play Again</button>
+                </div>
+              `;
+              document.body.appendChild(message);
+            }, 500);
+          }
+        } else {
+          memoryLocked = true;
+          setTimeout(() => {
+            card1.classList.remove('flipped');
+            card2.classList.remove('flipped');
+            flippedCards = [];
+            memoryLocked = false;
+          }, 1000);
+        }
+      }
+    }
+
+    // ============ CATCH THE STARS GAME ============
+    let catchScore = 0;
+    let catchTime = 30;
+    let catchInterval = null;
+    let starInterval = null;
+
+    function startCatchGame() {
+      const area = document.getElementById('catch-area');
+      catchScore = 0;
+      catchTime = 30;
+      document.getElementById('catch-score').textContent = '0';
+      document.getElementById('catch-time').textContent = '30';
+      area.innerHTML = '';
+      
+      if (catchInterval) clearInterval(catchInterval);
+      if (starInterval) clearInterval(starInterval);
+      
+      catchInterval = setInterval(() => {
+        catchTime--;
+        document.getElementById('catch-time').textContent = catchTime;
+        if (catchTime <= 0) {
+          clearInterval(catchInterval);
+          clearInterval(starInterval);
+          area.innerHTML = `
+            <div class="absolute inset-0 flex items-center justify-center bg-black/50">
+              <div class="text-center">
+                <div class="text-5xl mb-4">⭐</div>
+                <h3 class="text-2xl font-bold text-yellow-400 mb-2">Time's Up!</h3>
+                <p class="text-yellow-100">You caught ${catchScore} stars!</p>
+              </div>
+            </div>
+          `;
+        }
+      }, 1000);
+      
+      starInterval = setInterval(() => {
+        if (catchTime > 0) createStar();
+      }, 600);
+    }
+
+    function createStar() {
+      const area = document.getElementById('catch-area');
+      const star = document.createElement('div');
+      const symbols = ['⭐', '🌟', '✨', '💫'];
+      const symbol = symbols[Math.floor(Math.random() * symbols.length)];
+      const x = Math.random() * (area.offsetWidth - 40);
+      
+      star.className = 'absolute text-3xl cursor-pointer transition-all';
+      star.style.left = `${x}px`;
+      star.style.top = '-40px';
+      star.innerHTML = symbol;
+      star.onclick = function() {
+        catchScore++;
+        document.getElementById('catch-score').textContent = catchScore;
+        this.innerHTML = '💥';
+        this.style.transform = 'scale(1.5)';
+        setTimeout(() => this.remove(), 100);
+      };
+      
+      area.appendChild(star);
+      
+      let pos = -40;
+      const fall = setInterval(() => {
+        pos += 3;
+        star.style.top = `${pos}px`;
+        if (pos > area.offsetHeight) {
+          clearInterval(fall);
+          star.remove();
+        }
+      }, 30);
+    }
+
+    // ============ WORD SCRAMBLE GAME ============
+    const ramadanWords = [
+      { word: 'RAMADAN', hint: 'The holy month of fasting' },
+      { word: 'SUHOOR', hint: 'Pre-dawn meal' },
+      { word: 'IFTAR', hint: 'Meal to break the fast' },
+      { word: 'FASTING', hint: 'Abstaining from food and drink' },
+      { word: 'QURAN', hint: 'Holy book revealed in this month' },
+      { word: 'PRAYER', hint: 'Salah in Arabic' },
+      { word: 'CHARITY', hint: 'Giving to those in need' },
+      { word: 'MOSQUE', hint: 'Place of worship' },
+      { word: 'TARAWEEH', hint: 'Night prayers in Ramadan' },
+      { word: 'DATES', hint: 'Traditional food to break fast' },
+      { word: 'MOON', hint: 'Marks the beginning of Ramadan' },
+      { word: 'BLESSED', hint: 'This month is ___' },
+      { word: 'MERCY', hint: 'Allah\'s forgiveness' },
+      { word: 'LANTERN', hint: 'Traditional Ramadan decoration' },
+      { word: 'FAMILY', hint: 'Who you share Iftar with' }
+    ];
+    let currentWord = null;
+    let wordScore = 0;
+    let wordStreak = 0;
+
+    function scrambleWord(word) {
+      return word.split('').sort(() => Math.random() - 0.5).join('');
+    }
+
+    function newWord() {
+      currentWord = ramadanWords[Math.floor(Math.random() * ramadanWords.length)];
+      let scrambled = scrambleWord(currentWord.word);
+      while (scrambled === currentWord.word) {
+        scrambled = scrambleWord(currentWord.word);
+      }
+      document.getElementById('scrambled-word').textContent = scrambled;
+      document.getElementById('word-input').value = '';
+      document.getElementById('word-feedback').innerHTML = `<span class="text-yellow-100/60">Hint: ${currentWord.hint}</span>`;
+    }
+
+    function checkWord() {
+      const input = document.getElementById('word-input').value.toUpperCase().trim();
+      const feedback = document.getElementById('word-feedback');
+      
+      if (input === currentWord.word) {
+        wordScore++;
+        wordStreak++;
+        document.getElementById('word-score').textContent = wordScore;
+        document.getElementById('word-streak').textContent = wordStreak;
+        feedback.innerHTML = '<span class="text-green-400">✓ Correct! Mashallah!</span>';
+        setTimeout(newWord, 1500);
+      } else {
+        wordStreak = 0;
+        document.getElementById('word-streak').textContent = wordStreak;
+        feedback.innerHTML = '<span class="text-red-400">✗ Try again!</span>';
+      }
+    }
+
+    // ============ GAME TAB SWITCHING ============
+    function showGame(game) {
+      document.querySelectorAll('.game-container').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`game-${game}`).classList.remove('hidden');
+      
+      document.querySelectorAll('.game-tab').forEach(tab => {
+        if (tab.dataset.game === game) {
+          tab.className = 'game-tab px-6 py-2 rounded-full bg-yellow-500 text-[#0a1628] font-semibold';
+        } else {
+          tab.className = 'game-tab px-6 py-2 rounded-full bg-[#0a1628] text-yellow-400 border border-yellow-500/50 font-semibold hover:bg-yellow-500/10';
+        }
+      });
+    }
+
+    // ============ QUIZ ============
+    const quizQuestions = [
+      {
+        question: "Which month is Ramadan in the Islamic calendar?",
+        options: ["7th", "9th", "10th", "12th"],
+        correct: 1
+      },
+      {
+        question: "What is the pre-dawn meal called?",
+        options: ["Iftar", "Suhoor", "Sahoor", "Both B & C"],
+        correct: 3
+      },
+      {
+        question: "Which holy book was revealed during Ramadan?",
+        options: ["Torah", "Bible", "Quran", "Psalms"],
+        correct: 2
+      },
+      {
+        question: "What is the night prayer during Ramadan called?",
+        options: ["Fajr", "Tahajjud", "Taraweeh", "Witr"],
+        correct: 2
+      },
+      {
+        question: "What is the traditional food to break fast with?",
+        options: ["Bread", "Dates", "Rice", "Meat"],
+        correct: 1
+      },
+      {
+        question: "What is Laylatul Qadr?",
+        options: ["First night of Ramadan", "Night of Power", "Eid night", "Full moon night"],
+        correct: 1
+      },
+      {
+        question: "What marks the beginning of Ramadan?",
+        options: ["The sun", "The stars", "The crescent moon", "A specific date"],
+        correct: 2
+      },
+      {
+        question: "What charity is given at the end of Ramadan?",
+        options: ["Zakat", "Sadaqah", "Zakat al-Fitr", "Khums"],
+        correct: 2
+      },
+      {
+        question: "What festival marks the end of Ramadan?",
+        options: ["Eid al-Adha", "Eid al-Fitr", "Mawlid", "Ashura"],
+        correct: 1
+      },
+      {
+        question: "How many days does Ramadan typically last?",
+        options: ["28 days", "29-30 days", "31 days", "40 days"],
+        correct: 1
+      }
+    ];
+
+    let currentQuestion = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function loadQuestion() {
+      if (currentQuestion >= quizQuestions.length) {
+        document.getElementById('quiz-question').classList.add('hidden');
+        document.getElementById('quiz-options').classList.add('hidden');
+        document.getElementById('quiz-result').classList.remove('hidden');
+        document.getElementById('final-score').textContent = quizScore;
+        return;
+      }
+
+      const q = quizQuestions[currentQuestion];
+      document.getElementById('quiz-current').textContent = currentQuestion + 1;
+      document.getElementById('quiz-progress').style.width = `${((currentQuestion + 1) / quizQuestions.length) * 100}%`;
+      document.getElementById('quiz-question').textContent = q.question;
+      
+      const optionsHtml = q.options.map((opt, i) => `
+        <button onclick="selectAnswer(${i})" class="quiz-option w-full p-4 text-left bg-[#0a1628] border-2 border-yellow-500/30 rounded-xl text-yellow-100 hover:border-yellow-500 hover:bg-yellow-500/10 transition-all" data-index="${i}">
+          <span class="inline-block w-8 h-8 rounded-full bg-yellow-500/20 text-yellow-400 text-center leading-8 mr-3 font-bold">${String.fromCharCode(65 + i)}</span>
+          ${opt}
+        </button>
+      `).join('');
+      
+      document.getElementById('quiz-options').innerHTML = optionsHtml;
+      quizAnswered = false;
+    }
+
+    function selectAnswer(index) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      
+      const correct = quizQuestions[currentQuestion].correct;
+      const buttons = document.querySelectorAll('.quiz-option');
+      
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === correct) {
+          btn.classList.add('correct');
+          btn.classList.remove('border-yellow-500/30');
+        } else if (i === index && index !== correct) {
+          btn.classList.add('incorrect');
+          btn.classList.remove('border-yellow-500/30');
+        }
+      });
+      
+      if (index === correct) {
+        quizScore++;
+        document.getElementById('quiz-score').textContent = quizScore;
+      }
+      
+      setTimeout(() => {
+        currentQuestion++;
+        loadQuestion();
+      }, 1500);
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      quizScore = 0;
+      document.getElementById('quiz-score').textContent = '0';
+      document.getElementById('quiz-question').classList.remove('hidden');
+      document.getElementById('quiz-options').classList.remove('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+      loadQuestion();
+    }
+
+    // Initialize everything on load
+    initMemoryGame();
+    newWord();
+    loadQuestion();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d36ab5c72f890a5',t:'MTc3MjAxNjkxNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
